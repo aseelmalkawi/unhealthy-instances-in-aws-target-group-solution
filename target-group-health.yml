@@ -8,7 +8,7 @@ on:
         type: string 
 jobs:
   UnhealthyHostCount:
-      runs-on: # a Linux runner that has the necessary IAM roles
+      runs-on: your-runner # a Linux runner that has the necessary IAM roles
       steps:
         - uses: actions/checkout@v4
 
