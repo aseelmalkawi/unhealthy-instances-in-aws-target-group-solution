@@ -1,0 +1,17 @@
+name: UnhealthyHostsinTargetGroup
+on:
+  workflow_dispatch:
+    inputs:
+      TARGET_GROUP_NAME: 
+        description: The name of the AWS Target Group
+        required: true
+        type: string 
+jobs:
+  UnhealthyHostCount:
+      runs-on: # a Linux runner that has the necessary IAM roles
+      steps:
+        - uses: actions/checkout@v4
+
+        - name: Run the script 
+          env: TARGET_GROUP_NAME: "${{ github.event.inputs.TARGET_GROUP_NAME }}" 
+          run: ./UnhealthyTG.sh
